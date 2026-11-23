@@ -13,7 +13,7 @@ const BRAND = {
   address1: "6801 Hollywood Blvd Ste 263",
   address2: "Hollywood, CA 90028",
   country: "United States",
-  hours: "Customer Service: 7 days a week, 8AM–8PM PT",
+  hours: "Customer Service: 24/7",
   instagram: "https://www.instagram.com/reservedhollywood/",
   instagramHandle: "@reservedhollywood",
   threads: "https://www.threads.com/@reservedhollywood?xmt=AQG0-ngZoo55GiSwxFtRLDprA-D4MRIE2RD43iFKkv5hNFs",
