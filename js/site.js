@@ -55,7 +55,7 @@ function announceHTML(){
   const items=[
     "<b>Free US Shipping</b> on All Orders",
     "<b>FW26 Collection</b> — Now Live",
-    "Designed in Los Angeles · Shipped Worldwide",
+    "Designed in Los Angeles",
     "<b>30-Day</b> Easy Returns &amp; Exchanges",
     "Heavyweight Fabrics · Made to Last",
     "Join <b>@reservedhollywood</b> for Early Drops"
