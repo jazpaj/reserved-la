@@ -29,8 +29,8 @@ function rl_nmi_config() {
 
         // --- Order math (must match the storefront's checkout rules) ---------
         'CURRENCY'            => 'USD',
-        'FREE_SHIP_THRESHOLD' => 150,
-        'SHIP_FEE'            => 6.95,
+        'FREE_SHIP_THRESHOLD' => 0,    // free shipping on all orders
+        'SHIP_FEE'            => 0,    // unused — shipping is always free
         'PROMOS'              => ['RESERVED10' => 0.10, 'FW26' => 0.15],
     ];
 }

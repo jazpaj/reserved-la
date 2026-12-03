@@ -18,7 +18,7 @@ const BRAND = {
   instagramHandle: "@reservedhollywood",
   threads: "https://www.threads.com/@reservedhollywood?xmt=AQG0-ngZoo55GiSwxFtRLDprA-D4MRIE2RD43iFKkv5hNFs",
   threadsHandle: "@reservedhollywood",
-  freeShipThreshold: 150,
+  freeShipThreshold: 0,
   currency: "USD"
 };
 

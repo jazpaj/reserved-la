@@ -53,7 +53,7 @@ function updateCartCount(){
 /* ---------- Announcement bar ---------- */
 function announceHTML(){
   const items=[
-    "<b>Free US Shipping</b> on Orders Over $150",
+    "<b>Free US Shipping</b> on All Orders",
     "<b>FW26 Collection</b> — Now Live",
     "Designed in Los Angeles · Shipped Worldwide",
     "<b>30-Day</b> Easy Returns &amp; Exchanges",
@@ -257,7 +257,7 @@ function renderCart(){
   const remaining=BRAND.freeShipThreshold-sub;
   foot.innerHTML=`
     <div class="subrow"><span>Subtotal</span><span>${fmt(sub)}</span></div>
-    <div class="ship-note">${remaining>0?`Add <b>${fmt(remaining)}</b> for free shipping`:"🎉 You've unlocked free shipping!"}</div>
+    <div class="ship-note">🎉 Free US shipping on all orders</div>
     <button class="btn block" onclick="checkout()">Checkout · ${fmt(sub)}</button>`;
   updateCartCount();
 }

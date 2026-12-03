@@ -53,7 +53,7 @@ function rl_compute_total(array $items, $promo = '') {
     if ($code !== '' && isset($cfg['PROMOS'][$code])) $rate = (float)$cfg['PROMOS'][$code];
     $discount  = round($subtotal * $rate, 2);
     $afterDisc = $subtotal - $discount;
-    $shipping  = ($afterDisc >= $cfg['FREE_SHIP_THRESHOLD'] || $afterDisc <= 0) ? 0.0 : (float)$cfg['SHIP_FEE'];
+    $shipping  = 0.0; // Free US shipping on all orders
     $total     = round($afterDisc + $shipping, 2);
 
     return ['ok' => true, 'subtotal' => round($subtotal,2), 'discount' => $discount,
