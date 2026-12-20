@@ -100,10 +100,14 @@ function initShop(){
         return terms.every(t=>hay.includes(t));
       });
     }
+    // Newest drop (Winter Limited '26) leads the default view; sort is stable, so the rest keep catalog order.
+    const isWinter=p=>p.coll==="winter26";
+    const isNew=p=>isWinter(p)||p.tag==="NEW";
     if(sort==="price-asc") list.sort((a,b)=>a.price-b.price);
     else if(sort==="price-desc") list.sort((a,b)=>b.price-a.price);
-    else if(sort==="new") list.sort((a,b)=>(b.tag==="NEW")-(a.tag==="NEW"));
+    else if(sort==="new") list.sort((a,b)=>(isWinter(b)-isWinter(a))||(isNew(b)-isNew(a)));
     else if(sort==="rating") list.sort((a,b)=>b.rating-a.rating);
+    else list.sort((a,b)=>isWinter(b)-isWinter(a));
 
     const totalPages=Math.max(1,Math.ceil(list.length/PER_PAGE));
     if(resetPage) page=1;
