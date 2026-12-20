@@ -62,6 +62,7 @@ function initShop(){
   let gender=params.get("gender")||"All";
   let query=(params.get("q")||"").trim();
   let page=parseInt(params.get("page"),10)||1;
+  let coll=(params.get("coll")||"").trim();
   if(!CATS.includes(activeCat)) activeCat="All";
   const GENDERS=["All","Womens","Mens","Unisex"];
   if(!GENDERS.includes(gender)) gender="All";
@@ -90,6 +91,7 @@ function initShop(){
 
   function apply(resetPage){
     let list=activeCat==="All"?PRODUCTS.slice():PRODUCTS.filter(p=>p.cat===activeCat);
+    if(coll) list=list.filter(p=>p.coll===coll);
     if(gender!=="All") list=list.filter(p=>p.gender===gender);
     if(query){
       const terms=query.toLowerCase().split(/\s+/);
@@ -117,7 +119,8 @@ function initShop(){
       : "0 products";
     const gLabel = gender==="Womens"?"Women's":gender==="Mens"?"Men's":gender==="Unisex"?"Unisex":"";
     const catLabel = activeCat==="All"?"Shop All":activeCat;
-    if(query){ title.textContent = `Search: “${query}”`; }
+    if(coll==="winter26" && !query){ title.textContent = "Winter Limited '26"; }
+    else if(query){ title.textContent = `Search: “${query}”`; }
     else title.textContent = gender==="All" ? catLabel : (activeCat==="All" ? gLabel : gLabel+" "+activeCat);
     chipWrap.querySelectorAll(".chip").forEach(ch=>ch.classList.toggle("active",ch.dataset.cat===activeCat));
     if(pager) pager.innerHTML=pagerHTML(page,totalPages);
@@ -128,11 +131,12 @@ function initShop(){
     if(gender!=="All") u.searchParams.set("gender",gender); else u.searchParams.delete("gender");
     if(sort!=="featured") u.searchParams.set("sort",sort); else u.searchParams.delete("sort");
     if(page>1) u.searchParams.set("page",page); else u.searchParams.delete("page");
+    if(coll) u.searchParams.set("coll",coll); else u.searchParams.delete("coll");
     history.replaceState({},"",u);
     if(typeof syncHeaderNav==="function") syncHeaderNav();
   }
 
-  chipWrap.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b)return; activeCat=b.dataset.cat; apply(true); });
+  chipWrap.addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b)return; activeCat=b.dataset.cat; coll=""; apply(true); });
   if(sortSel) sortSel.addEventListener("change",e=>{ sort=e.target.value; apply(true); });
   if(genderSel) genderSel.addEventListener("change",e=>{ gender=e.target.value; apply(true); });
   if(pager) pager.addEventListener("click",e=>{

@@ -53,6 +53,8 @@ function updateCartCount(){
 /* ---------- Announcement bar ---------- */
 function announceHTML(){
   const items=[
+    "<b>Holiday Sale</b> — 10% Off Everything",
+    "<b>Winter Limited '26</b> — Just Dropped",
     "<b>Free US Shipping</b> on All Orders",
     "<b>FW26 Collection</b> — Now Live",
     "Designed in Los Angeles",

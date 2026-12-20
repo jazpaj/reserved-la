@@ -27,9 +27,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=135">
-  <link rel="apple-touch-icon" href="assets/favicon.png?v=135">
-<link rel="stylesheet" href="styles.css?v=135">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=136">
+  <link rel="apple-touch-icon" href="assets/favicon.png?v=136">
+<link rel="stylesheet" href="styles.css?v=136">
 </head>
 <body>
 <div id="announce-slot"></div>
@@ -40,7 +40,7 @@
   <section class="hero hero-centered" style="background-image:url('assets/hero-bg.jpg')">
     <div class="hero-scrim"></div>
     <div class="hero-c">
-      <div class="hero-pill">FW26 Collection · Now Live</div>
+      <div class="hero-pill">Holiday Sale · 10% Off Everything</div>
       <h1>WEAR<br><span class="out">RESERVED</span></h1>
       <p class="sub">Elevated streetwear essentials built from heavyweight fabrics and clean silhouettes. Designed in Los Angeles, made to be lived in.</p>
       <div class="hero-cta">
@@ -59,6 +59,21 @@
   <div class="trust">
     <div class="wrap"><div class="row" id="trustRow"></div></div>
   </div>
+
+  <!-- WINTER LIMITED '26 (carousel) -->
+  <section class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Limited Drop · Holiday Sale 10% Off</div><h2>Winter Limited '26</h2></div>
+      <div class="rail-tools">
+        <a class="link" href="shop.html?coll=winter26">View All</a>
+        <div class="rail-arrows">
+          <button class="rnav" aria-label="Scroll left" onclick="railScroll('winterGrid',-1)">&#8249;</button>
+          <button class="rnav" aria-label="Scroll right" onclick="railScroll('winterGrid',1)">&#8250;</button>
+        </div>
+      </div>
+    </div>
+    <div class="p-rail" id="winterGrid"></div>
+  </section>
 
   <!-- FEATURED COLLECTIONS -->
   <section class="wrap">
@@ -194,9 +209,9 @@
 
 <div id="footer-slot"></div>
 
-<script src="js/data.js?v=135"></script>
-<script src="js/site.js?v=135"></script>
-<script src="js/shop.js?v=135"></script>
+<script src="js/data.js?v=136"></script>
+<script src="js/site.js?v=136"></script>
+<script src="js/shop.js?v=136"></script>
 <script>
   mountChrome("home");
 
@@ -266,6 +281,11 @@
   renderMosaic("bestGrid", _diverse(PRODUCTS.filter(p=>p.tag==="BEST SELLER"), 5));
   renderGridDetail("shortsGrid", _plain(PRODUCTS.filter(p=>p.cat==="Shorts"), 10));
   renderMosaic("newGrid",  _diverse(PRODUCTS.filter(p=>p.tag==="NEW"), 5, ["Shorts"]));
+
+  // Winter Limited '26 — dedicated collection rail
+  const _winter = PRODUCTS.filter(p=>p.coll==="winter26");
+  _winter.forEach(p=>_used.add(p.id));
+  document.getElementById("winterGrid").innerHTML = _winter.map(cardHTML).join("");
 
   // lookbook — real photography
   const looks=["assets/lifestyle/life-white.jpg","assets/lifestyle/life-industrial.jpg","assets/lifestyle/life-tank.jpg"];
