@@ -24,6 +24,7 @@ pay/
   public-config.php     ← serves ONLY the public Tokenization Key + Collect.js URL
   lib.php               ← total calc + NMI transact.php call
   prices.json           ← {product id: price} (regenerate if prices change)
+  onsale.json           ← ids at a reduced price; discount codes skip them (same command)
   config.sample.php     ← copy to config.php and fill in
 ```
 
@@ -56,7 +57,7 @@ dashboard. (Amounts/responses depend on your test MID's settings.)
   reservedla.com host or localhost).
 - **Keep `prices.json` in sync** with the catalog. Regenerate after price changes:
   ```bash
-  node -e "global.window={};var fs=require('fs');eval(fs.readFileSync('js/data.js','utf8').replace(/const /g,'var '));var m={};PRODUCTS.forEach(p=>m[p.id]=p.price);fs.writeFileSync('pay/prices.json',JSON.stringify(m));"
+  node -e "global.window={};var fs=require('fs');eval(fs.readFileSync('js/data.js','utf8').replace(/const /g,'var '));var m={};PRODUCTS.forEach(p=>m[p.id]=p.price);fs.writeFileSync('pay/prices.json',JSON.stringify(m));fs.writeFileSync('pay/onsale.json',JSON.stringify(PRODUCTS.filter(p=>p.was>p.price).map(p=>p.id)));"
   ```
 - Shipping/promo rules in `config.php` must match the storefront's checkout rules.
 ```

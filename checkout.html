@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=141">
-  <link rel="apple-touch-icon" href="assets/favicon.png?v=141">
-<link rel="stylesheet" href="styles.css?v=141">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=142">
+  <link rel="apple-touch-icon" href="assets/favicon.png?v=142">
+<link rel="stylesheet" href="styles.css?v=142">
 </head>
 <body>
 <div id="announce-slot"></div>
@@ -35,8 +35,8 @@
 </main>
 
 <div id="footer-slot"></div>
-<script src="js/data.js?v=141"></script>
-<script src="js/site.js?v=141"></script>
+<script src="js/data.js?v=142"></script>
+<script src="js/site.js?v=142"></script>
 <script>
 mountChrome("");
 
@@ -56,7 +56,8 @@ mountChrome("");
 
   function totals(){
     const sub = cartSubtotal();
-    const disc = +(sub * discount).toFixed(2);
+    const eligible = getCart().reduce((a,i)=>a+(isOnSale(getProduct(i.id))?0:i.price*i.qty),0); // codes skip sale items
+    const disc = +(eligible * discount).toFixed(2);
     const afterDisc = sub - disc;
     const ship = 0; // Free US shipping on all orders
     const total = afterDisc + ship;
@@ -307,7 +308,9 @@ mountChrome("");
   window.applyPromo = function(){
     const code = (document.getElementById("promoInput").value||"").trim().toUpperCase();
     if(!code){ return; }
-    if(PROMOS[code]){ discount = PROMOS[code]; promoCode = code; toast("Promo applied — "+(discount*100)+"% off"); }
+    const fullPrice = getCart().some(i=>!isOnSale(getProduct(i.id)));
+    if(PROMOS[code] && !fullPrice){ discount = 0; promoCode=""; toast("Discount codes can't be combined with sale prices."); }
+    else if(PROMOS[code]){ discount = PROMOS[code]; promoCode = code; toast("Promo applied — "+(discount*100)+"% off full-price items"); }
     else { discount = 0; promoCode=""; toast("That code isn't valid."); }
     paintSummary();
   };

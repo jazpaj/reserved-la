@@ -21,7 +21,11 @@ const ICON = {
 
 /* ---------- Cart ---------- */
 const CART_KEY = "rl_cart_v1";
-function getCart(){ try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch(e){return []} }
+function getCart(){
+  let c; try{ c=JSON.parse(localStorage.getItem(CART_KEY))||[]; }catch(e){ c=[]; }
+  // Re-price from the catalog so a bag saved before a price change shows what the server will charge.
+  return c.map(i=>{ const p=getProduct(i.id); return p ? Object.assign(i,{price:p.price}) : i; });
+}
 function saveCart(c){ try{localStorage.setItem(CART_KEY,JSON.stringify(c))}catch(e){} updateCartCount(); }
 function cartQtyTotal(){ return getCart().reduce((s,i)=>s+i.qty,0); }
 function cartSubtotal(){ return getCart().reduce((s,i)=>s+i.price*i.qty,0); }
@@ -350,6 +354,8 @@ function copyPromo(){
 }
 function schedulePromo(){
   if(localStorage.getItem("rl_promo_seen")) return;
+  // Codes don't combine with sale prices, so the 10%-off-first-order popup pauses while the Holiday Sale runs.
+  if(typeof HOLIDAY_SALE!=="undefined" && HOLIDAY_SALE.active) return;
   // Wait until the cookie banner has been handled so we never stack two overlays.
   if(localStorage.getItem("rl_cookie_ok")) setTimeout(openPromo,3200);
   else window._promoPending=true;

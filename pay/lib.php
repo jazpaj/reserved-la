@@ -24,6 +24,16 @@ function rl_prices() {
     return $p;
 }
 
+/** Load the list of product ids currently at a reduced price (discount codes skip these). */
+function rl_onsale() {
+    static $s = null;
+    if ($s === null) {
+        $f = __DIR__ . '/onsale.json';
+        $s = is_file($f) ? array_flip(json_decode(file_get_contents($f), true) ?: []) : [];
+    }
+    return $s;
+}
+
 /**
  * Recompute the authoritative order total from the server-side price list.
  * Never trust an amount sent by the browser.
@@ -37,13 +47,15 @@ function rl_compute_total(array $items, $promo = '') {
     $prices = rl_prices();
     if (!$prices) return ['ok' => false, 'error' => 'Price list unavailable on server.'];
 
-    $subtotal = 0.0; $count = 0;
+    $onsale = rl_onsale();
+    $subtotal = 0.0; $eligible = 0.0; $count = 0;
     foreach ($items as $it) {
         $id  = isset($it['id']) ? (string)$it['id'] : '';
         $qty = isset($it['qty']) ? (int)$it['qty'] : 0;
         if ($id === '' || $qty < 1) continue;
         if (!isset($prices[$id])) return ['ok' => false, 'error' => 'Unknown item: ' . $id];
         $subtotal += ((float)$prices[$id]) * $qty;
+        if (!isset($onsale[$id])) $eligible += ((float)$prices[$id]) * $qty; // codes never stack on sale prices
         $count += $qty;
     }
     if ($count < 1) return ['ok' => false, 'error' => 'Cart is empty.'];
@@ -51,7 +63,7 @@ function rl_compute_total(array $items, $promo = '') {
     $rate = 0.0;
     $code = strtoupper(trim((string)$promo));
     if ($code !== '' && isset($cfg['PROMOS'][$code])) $rate = (float)$cfg['PROMOS'][$code];
-    $discount  = round($subtotal * $rate, 2);
+    $discount  = round($eligible * $rate, 2);
     $afterDisc = $subtotal - $discount;
     $shipping  = 0.0; // Free US shipping on all orders
     $total     = round($afterDisc + $shipping, 2);
