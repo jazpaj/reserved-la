@@ -295,7 +295,30 @@ function toast(msg){
 function newsSignup(e){ e.preventDefault(); e.target.reset(); toast("You're on the list. Welcome to Reserved LA."); return false; }
 
 /* ---------- Promo / newsletter pop-up ---------- */
+// While the Holiday Sale runs, the pop-up announces the sale instead of the first-order code
+// (codes don't combine with sale prices). It has its own "seen" flag so earlier visitors see it once too.
+function saleOn(){ return typeof HOLIDAY_SALE!=="undefined" && HOLIDAY_SALE.active; }
+function promoSeenKey(){ return saleOn() ? "rl_sale_popup_seen" : "rl_promo_seen"; }
+function saleModalHTML(){
+  return `
+  <div class="promo-ov" id="promoOv" onclick="if(event.target===this)closePromo()">
+    <div class="promo-modal" role="dialog" aria-modal="true" aria-label="Christmas Sale: 10% off">
+      <button class="promo-x" aria-label="Close" onclick="closePromo()">&times;</button>
+      <div class="promo-media" style="background-image:url('assets/products/rl-w26-alpine-puffer-front.jpg')"><span class="promo-tag">Christmas Sale</span></div>
+      <div class="promo-body">
+        <div class="promo-eyebrow">Reserved LA · Christmas Sale</div>
+        <h3>10% OFF<br>EVERYTHING</h3>
+        <p class="promo-sub">Our Christmas Sale is on. Every piece is marked down, <b>new Winter Limited '26 included</b>. Prices are already reduced, so <b>no code needed</b>.</p>
+        <p class="promo-sub" style="margin-top:-6px">Plus <b>free US shipping</b> on all orders.</p>
+        <a class="btn block" href="shop.html" onclick="closePromo()">Shop The Sale</a>
+        <a class="btn block ghost" href="shop.html?coll=winter26" onclick="closePromo()" style="margin-top:10px">Shop Winter Limited '26</a>
+        <button class="promo-no" onclick="closePromo()">No thanks</button>
+      </div>
+    </div>
+  </div>`;
+}
 function promoModalHTML(){
+  if(saleOn()) return saleModalHTML();
   return `
   <div class="promo-ov" id="promoOv" onclick="if(event.target===this)closePromo()">
     <div class="promo-modal" role="dialog" aria-modal="true" aria-label="Get 10% off your first order">
@@ -326,14 +349,14 @@ function promoModalHTML(){
   </div>`;
 }
 function openPromo(){
-  if(localStorage.getItem("rl_promo_seen")) return;
+  if(localStorage.getItem(promoSeenKey())) return;
   if(document.getElementById("promoOv")) return;
   const d=document.createElement("div"); d.innerHTML=promoModalHTML();
   document.body.appendChild(d.firstElementChild);
   requestAnimationFrame(()=>{ const o=document.getElementById("promoOv"); if(o){o.classList.add("show"); document.body.style.overflow="hidden";} });
 }
 function closePromo(){
-  try{localStorage.setItem("rl_promo_seen","1")}catch(e){}
+  try{localStorage.setItem(promoSeenKey(),"1")}catch(e){}
   const o=document.getElementById("promoOv");
   if(o){ o.classList.remove("show"); document.body.style.overflow=""; setTimeout(()=>o.remove(),300); }
 }
@@ -353,9 +376,7 @@ function copyPromo(){
   catch(e){ toast("Your code is "+code); }
 }
 function schedulePromo(){
-  if(localStorage.getItem("rl_promo_seen")) return;
-  // Codes don't combine with sale prices, so the 10%-off-first-order popup pauses while the Holiday Sale runs.
-  if(typeof HOLIDAY_SALE!=="undefined" && HOLIDAY_SALE.active) return;
+  if(localStorage.getItem(promoSeenKey())) return;
   // Wait until the cookie banner has been handled so we never stack two overlays.
   if(localStorage.getItem("rl_cookie_ok")) setTimeout(openPromo,3200);
   else window._promoPending=true;
